@@ -79,11 +79,18 @@
       <h2 id="optionsTitle">Opciones</h2>
       <fieldset>
         <legend>¿A cuántos puntos?</legend>
+        <label><input type="radio" name="goal" value="9"><span>9</span></label>
         <label><input type="radio" name="goal" value="15"><span>15</span></label>
+        <label><input type="radio" name="goal" value="18"><span>18</span></label>
         <label><input type="radio" name="goal" value="30"><span>30</span></label>
       </fieldset>
       <button class="primary">Guardar</button>
       <button type="button" class="cancel">Cancelar</button>
+      <button type="button" id="share">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2M7 7l5-5 5 5M6 10H4v11h16V10h-2"/></svg>
+        Compartir aplicación
+      </button>
+      <div id="shareStatus" role="status"></div>
     </form>
   </dialog>
 </body>

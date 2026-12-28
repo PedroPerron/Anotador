@@ -85,7 +85,7 @@ h1 { font-size:25px }
   position:relative;
   flex:1;
   min-height:0;
-  max-height:calc(6 * var(--group-size) + 7 * var(--spacing));
+  max-height:calc(var(--rows) * (var(--group-size) + var(--spacing)) + var(--spacing));
   grid-template-rows:minmax(0,1fr);
 }
 .rule { position:absolute; top:50%; width:100%; height:1px; background:linear-gradient(90deg,transparent,var(--line) 20% 80%,transparent) }
@@ -149,18 +149,18 @@ footer { padding:clamp(10px,2dvh,22px) 0; display:grid; justify-items:center; ga
   min-height:50px;
   height:clamp(50px,6.6dvh,60px);
   gap:10px;
-  color:#361c0c;
   font-size:18px;
   font-weight:700;
   border-radius:16px;
-  background:linear-gradient(#ffda80,#f5b82e);
-  border:1px solid #ffdf92;
-  box-shadow:0 3px 0 #995c19,0 6px 14px #19080388;
+  background:#abc0ab;
+  color:#1d3026;
+  border:1px solid #bdd0bd;
+  box-shadow:0 3px 8px #19080355;
 }
 .primary svg { width:21px }
 dialog {
   width:min(90%,360px);
-  border:1px solid var(--gold);
+  border:1px solid #896c54;
   background:#331d13;
   color:inherit;
   text-align:center;
@@ -171,10 +171,13 @@ dialog {
 }
 dialog::backdrop { background:#100603b8; -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px) }
 dialog h2 { font-size:27px; overflow-wrap:anywhere }
-dialog p { line-height:1.5 }
-dialog .primary { margin:22px auto 6px }
+dialog .primary { margin:22px auto 6px; font-size:16px; height:50px; border-radius:12px }
+#share { width:100%; gap:8px; color:#bdd0bd; padding:18px 0 2px; margin-top:8px; border-top:1px solid #ffffff24 }
+#share svg { width:19px; stroke-width:1.8 }
+#shareStatus { -webkit-user-select:text; user-select:text; overflow-wrap:anywhere; font-size:14px }
+#shareStatus:not(:empty) { margin-top:12px }
 .cancel { min-height:46px; width:100% }
-fieldset { padding:0; margin:18px 0; border:0; display:flex; gap:8px }
+fieldset { padding:0; margin:18px 0; border:0; display:flex; gap:8px; min-width:0 }
 legend { text-align:left; display:block; margin:12px 0 7px }
 fieldset label { flex:1; position:relative }
 input[type=radio] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0 }
@@ -188,7 +191,7 @@ fieldset span {
   border-radius:10px;
   font:inherit;
 }
-input:checked + span { background:#efd094; color:#301809; font-weight:bold }
+input:checked + span { background:#384d41; color:#eef6ed; border-color:#abc0ab; font-weight:bold }
 input:focus-visible + span { outline:2px solid white }
 @media (prefers-reduced-motion:reduce) {
   * { animation:none!important; transition:none!important }

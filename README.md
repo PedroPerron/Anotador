@@ -22,5 +22,7 @@ PWA estática sin dependencias externas ni compilación. Todos los archivos de l
 ## Uso y mantenimiento
 
 - Nuevo partido vuelve a cero con un toque. Al alcanzar el objetivo se puede restar para corregir.
-- Si ambos llegan al nuevo tope al bajar a 15, el equipo que iba adelante queda en 15 y el otro en 14. Si estaban iguales, quedan en 14.
+- Elegí 9, 15, 18 o 30 puntos en Opciones. Cada equipo puede seguir anotando hasta su propio límite. Al bajar el objetivo, los puntajes que lo superan se recortan al nuevo máximo.
+- A 18 puntos, la línea separa dos mitades de 9. A 30, separa dos de 15.
+- Compartir aplicación abre el menú del teléfono o permite copiar el enlace. Los puntajes quedan en tu dispositivo.
 - Al publicar cambios, incrementá la versión de caché en `sw.js` (por ejemplo, de `v2` a `v3`). Si agregás recursos, incluilos en `files`. Volvé a abrir la app con conexión para recibir la actualización y recargá para ver los cambios.

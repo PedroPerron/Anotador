@@ -9,18 +9,14 @@ const key = 'truco.v1.' + new URL('.', location.href).pathname;
 const clamp = (score, goal) => Math.min(goal, Math.max(0, score));
 
 function normalize(scores, goal) {
-  const points = names.map((_, i) => clamp(Math.trunc(scores[i]) || 0, goal));
-  if (points.every(value => value === goal)) {
-    return points.map((_, i) => scores[i] > scores[1 - i] ? goal : goal - 1);
-  }
-  return points;
+  return names.map((_, i) => clamp(Math.trunc(scores[i]) || 0, goal));
 }
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (saved) {
-      const goal = saved.goal === 15 ? 15 : 30;
+      const goal = [9, 15, 18, 30].includes(saved.goal) ? saved.goal : 30;
       return { goal, scores: normalize(saved.scores, goal) };
     }
   } catch (error) {
@@ -49,19 +45,30 @@ const groups = sides.map(side => Array.from({ length: 6 }, () => {
 
 function render(addedTeam) {
   const { goal, scores } = state;
-  $('#board').classList.toggle('short', goal === 15);
+  const split = goal === 18 || goal === 30;
+  const half = split ? goal / 2 : goal;
+  const rows = Math.ceil(half / 5);
+  $('#board').classList.toggle('short', !split);
+  $('.field').style.setProperty('--rows', split ? rows * 2 : 6);
   sides.forEach((side, i) => {
-    $('.teams').children[i].setAttribute('aria-label', names[i] + ', ' + scores[i] + ' puntos');
+    $('.teams').children[i].setAttribute('aria-label', names[i] + ', ' + scores[i] + (scores[i] === 1 ? ' punto' : ' puntos'));
     side.querySelectorAll('button').forEach(button => {
       const plus = button.dataset.step === '1';
-      button.disabled = plus ? scores.includes(goal) : scores[i] === 0;
+      button.disabled = plus ? scores[i] === goal : scores[i] === 0;
       button.setAttribute('aria-label', (plus ? 'Sumar a ' : 'Restar a ') + names[i]);
     });
-    groups[i].forEach((group, j) => group.forEach((stick, k) => {
-      const point = j * 5 + k + 1;
-      stick.style.display = point <= scores[i] ? '' : 'none';
-      stick.classList.toggle('add', i === addedTeam && point === scores[i]);
-    }));
+    groups[i].forEach((group, j) => {
+      const svg = group[0].ownerSVGElement;
+      svg.style.display = j < rows * (split ? 2 : 1) ? '' : 'none';
+      group.forEach((stick, k) => {
+        // A 18, el décimo punto empieza un grupo nuevo debajo de la línea.
+        const inHalf = (j % rows) * 5 + k + 1;
+        const point = Math.floor(j / rows) * half + inHalf;
+        const visible = inHalf <= half && point <= scores[i];
+        stick.style.display = visible ? '' : 'none';
+        stick.classList.toggle('add', visible && i === addedTeam && point === scores[i]);
+      });
+    });
   });
 }
 
@@ -86,8 +93,29 @@ sides.forEach((side, i) => {
 });
 
 $('#menu').onclick = () => {
+  $('#shareStatus').textContent = '';
   form.elements.goal.value = state.goal;
   settings.showModal();
+};
+
+$('#share').onclick = async () => {
+  const url = 'https://pedroperron.github.io/Anotador/';
+  const status = $('#shareStatus');
+  status.textContent = '';
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    status.textContent = 'Enlace copiado';
+  } catch {
+    status.textContent = url;
+  }
 };
 
 form.onsubmit = event => {

@@ -1,5 +1,5 @@
 const prefix = 'anotador:' + self.registration.scope + ':';
-const version = prefix + 'v7';
+const version = prefix + 'v8';
 const files = [
   './', './index.html', './style.css', './app.js', './manifest.json',
   './nogal.jpg', './apple-touch-icon.png', './icon-192.png', './icon-512.png'
