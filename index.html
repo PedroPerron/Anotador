@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#28150e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Anotador">
+  <title>Anotador de truco</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="wood" x2="0" y2="1">
+        <stop stop-color="#fff1c0"/><stop offset=".54" stop-color="#efc483"/><stop offset="1" stop-color="#ad6735"/>
+      </linearGradient>
+      <radialGradient id="red" cx=".35" cy=".25" r=".8">
+        <stop stop-color="#ff8662"/><stop offset=".52" stop-color="#e43922"/><stop offset="1" stop-color="#841708"/>
+      </radialGradient>
+      <g id="stick">
+        <rect x="11" y="8" width="77" height="7" rx="1.5" fill="url(#wood)"/>
+        <ellipse cx="87" cy="11.5" rx="9" ry="6" fill="url(#red)"/>
+      </g>
+      <g id="square">
+        <use href="#stick" transform="rotate(-90 50 50)"/>
+        <use href="#stick"/>
+        <use href="#stick" transform="rotate(90 50 50)"/>
+        <use href="#stick" transform="rotate(180 50 50)"/>
+        <use href="#stick" transform="translate(12 88) rotate(-45) scale(1.25 1) translate(-11 -11.5)"/>
+      </g>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <h1>Anotador</h1>
+      <button id="menu" aria-label="Opciones" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </header>
+    <section id="board" aria-label="Marcador">
+      <div class="teams" aria-live="polite" aria-atomic="true">
+        <h2>Nos</h2>
+        <h2>Ellos</h2>
+      </div>
+      <div class="field">
+        <div class="rule"></div>
+        <div class="side">
+          <div class="controls">
+            <button data-step="1"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg></button>
+            <button data-step="-1"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg></button>
+          </div>
+          <div class="matches" aria-hidden="true"></div>
+        </div>
+        <div class="side">
+          <div class="controls">
+            <button data-step="1"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg></button>
+            <button data-step="-1"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg></button>
+          </div>
+          <div class="matches" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <button class="primary" id="reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 .8 6"/></svg>
+        Nuevo partido
+      </button>
+    </footer>
+  </main>
+  <dialog id="settings" aria-labelledby="optionsTitle">
+    <form>
+      <h2 id="optionsTitle">Opciones</h2>
+      <fieldset>
+        <legend>¿A cuántos puntos?</legend>
+        <label><input type="radio" name="goal" value="15"><span>15</span></label>
+        <label><input type="radio" name="goal" value="30"><span>30</span></label>
+      </fieldset>
+      <button class="primary">Guardar</button>
+      <button type="button" class="cancel">Cancelar</button>
+    </form>
+  </dialog>
+</body>
+</html>
